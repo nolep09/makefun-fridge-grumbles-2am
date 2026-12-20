@@ -28,10 +28,11 @@ LINE = validate(LINE)
 
 
 def main() -> None:
+    line = validate(LINE)
     output_path = os.path.join("/output", "entry.txt")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(LINE + "\n")
+        fh.write(line + "\n")
 
 
 if __name__ == "__main__":
