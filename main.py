@@ -28,6 +28,8 @@ LINE = validate(LINE)
 
 
 def main() -> None:
+    # Re-validate right before writing so /output/entry.txt can never
+    # contain more than one line or exceed 139 characters.
     line = validate(LINE)
     output_path = os.path.join("/output", "entry.txt")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
